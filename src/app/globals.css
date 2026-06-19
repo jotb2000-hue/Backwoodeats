@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ----------------------------------------------------------------
+       BACKWOODEATS brand palette (HSL channels).
+       Warm, premium, fire-grilled "late-night backwoods" identity.
+       Replace these channels to match the official logo when supplied.
+       ---------------------------------------------------------------- */
+
+    /* Brand */
+    --ember: 18 88% 53%;        /* primary — ember orange */
+    --ember-soft: 24 90% 62%;
+    --ember-deep: 12 80% 42%;
+    --gold: 38 78% 55%;         /* secondary — toasted gold */
+    --gold-soft: 42 85% 66%;
+    --cream: 38 44% 92%;        /* light text / warm cream */
+    --charcoal: 24 14% 8%;      /* base background — warm near-black */
+    --charcoal-soft: 24 12% 12%;
+    --charcoal-deep: 24 18% 5%;
+
+    /* Semantic (shadcn-compatible) */
+    --background: 24 18% 5%;
+    --foreground: 38 44% 92%;
+    --card: 24 14% 9%;
+    --card-foreground: 38 44% 92%;
+    --primary: 18 88% 53%;
+    --primary-foreground: 24 30% 6%;
+    --secondary: 38 78% 55%;
+    --secondary-foreground: 24 30% 6%;
+    --muted: 24 12% 14%;
+    --muted-foreground: 36 16% 66%;
+    --accent: 38 78% 55%;
+    --accent-foreground: 24 30% 6%;
+    --border: 30 16% 18%;
+    --input: 30 16% 18%;
+    --ring: 18 88% 53%;
+
+    --radius: 0.9rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image:
+      radial-gradient(circle at 15% -10%, hsl(var(--ember) / 0.10), transparent 40%),
+      radial-gradient(circle at 90% 0%, hsl(var(--gold) / 0.07), transparent 38%);
+    background-attachment: fixed;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: hsl(var(--ember) / 0.85);
+    color: hsl(var(--charcoal-deep));
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-display tracking-tight;
+  }
+
+  /* Respect users who prefer reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-wide {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-gold;
+  }
+
+  .glass {
+    @apply border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+  }
+
+  .text-gradient {
+    @apply bg-ember-gradient bg-clip-text text-transparent;
+  }
+
+  .section-pad {
+    @apply py-20 sm:py-24 lg:py-32;
+  }
+}
+
+@layer utilities {
+  /* Skeleton shimmer used by image placeholders while content loads. */
+  .shimmer {
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      hsl(var(--cream) / 0.06) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
